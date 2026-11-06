@@ -51,16 +51,22 @@ i.e. you can install the driver globally but only activate it on certain project
 
 ### 1. Install the merge driver on your system.
 
-Use composer to install the driver globally:
+Register this forked repository globally:
 
 ```sh
-$ composer global require balbuf/composer-git-merge-driver
+composer config -g repositories.composer-git-merge-driver vcs https://github.com/MaPePeR/composer-git-merge-driver
+```
+
+and install the driver from the `fork` branch:
+
+```sh
+composer global require balbuf/composer-git-merge-driver:dev-fork
 ```
 
 or just in a particular repo:
 
 ```sh
-$ composer require --dev balbuf/composer-git-merge-driver
+$ composer require --dev balbuf/composer-git-merge-driver:dev-fork
 ```
 
 Note that if you are installing the driver via the latter (per repo) method, this will be added
@@ -73,7 +79,7 @@ The driver is made available for use by informing git of its existence via a [gi
 ```
 [merge "composer_json"]
     name = composer JSON file merge driver
-    driver = composer-git-merge-driver %O %A %B %L %P
+    driver = ~/.config/composer/vendor/bin/composer-git-merge-driver --always-conflict-on-lock-merge %O %A %B %L %P
     recursive = binary
 ```
 
